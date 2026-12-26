@@ -1,36 +1,101 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Yalda
 
-## Getting Started
+A Next.js site for **Shab-e Yalda** (شب یلدا), the Persian winter solstice celebration. The repo currently starts from the default Next.js app and already includes Yalda artwork in `public/images`.
 
-First, run the development server:
+## About Shab-e Yalda
+
+Yalda is the longest night of the year. Families gather to stay up, read Hafez, and share fruit, nuts, sweets, and tea. The images in this project cover those familiar scenes:
+
+- Pomegranate and watermelon
+- Mixed nuts and dried fruit
+- Persian sweets
+- Tea samovar
+- Divan of Hafez
+
+## Tech stack
+
+- [Next.js](https://nextjs.org) 16 (App Router)
+- [React](https://react.dev) 19
+- [TypeScript](https://www.typescriptlang.org)
+- [Tailwind CSS](https://tailwindcss.com) 4
+- ESLint with `eslint-config-next`
+
+## Getting started
+
+Install [Node.js](https://nodejs.org) 20 or later, then install dependencies and start the development server:
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Edit `app/page.tsx` to change the home page. The page updates as you save.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Scripts
 
-## Learn More
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the development server |
+| `npm run build` | Create a production build |
+| `npm run start` | Serve the production build |
+| `npm run lint` | Run ESLint |
 
-To learn more about Next.js, take a look at the following resources:
+## Project structure
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```text
+yalda/
+├── app/
+│   ├── layout.tsx      # Root layout, fonts, and metadata
+│   ├── page.tsx        # Home page
+│   └── globals.css     # Global styles and Tailwind
+├── public/
+│   └── images/         # Yalda artwork
+├── next.config.ts
+├── package.json
+└── tsconfig.json
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Images
 
-## Deploy on Vercel
+Artwork lives in `public/images`. File names include spaces, so encode them when you reference them in URLs:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+| File | Subject |
+| --- | --- |
+| `Persian Yalda Night Celebration Collage.png` | Full Yalda table scene |
+| `Glossy Pomegranate Duo with Leaves and Arils.png` | Pomegranates |
+| `Glossy Watermelon Duo Sticker.png` | Watermelon |
+| `Mixed Nuts and Dried Fruits Bowl.png` | Nuts and dried fruit |
+| `Persian Sweets on an Ornate Tray.png` | Sweets |
+| `Ornate Persian Tea Samovar Set.png` | Tea samovar |
+| `Divan of Hafez Still Life.png` | Hafez, roses, and tea |
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Example with Next.js `Image`:
+
+```tsx
+import Image from "next/image";
+
+<Image
+  src="/images/Glossy%20Pomegranate%20Duo%20with%20Leaves%20and%20Arils.png"
+  alt="Pomegranates"
+  width={800}
+  height={600}
+/>
+```
+
+## Deploy
+
+Build and run locally:
+
+```bash
+npm run build
+npm run start
+```
+
+You can also deploy the app on [Vercel](https://vercel.com/new). See the [Next.js deployment docs](https://nextjs.org/docs/app/building-your-application/deploying) for other hosts.
+
+## Learn more
+
+- [Next.js documentation](https://nextjs.org/docs)
+- [Learn Next.js](https://nextjs.org/learn)
